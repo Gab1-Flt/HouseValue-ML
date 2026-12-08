@@ -705,49 +705,20 @@ body {
    Interactive Model Quick-Summary Trigger & Native <dialog> Modal
    ========================================================================== */
 .model-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 2px 6px 2px 0;
+  display: inline;
+  padding: 0;
+  margin: 0;
   border: none;
   background: transparent;
   font: inherit;
-  color: var(--text-primary);
+  color: inherit;
   text-align: left;
   cursor: pointer;
-  border-radius: 6px;
-  transition: color 0.18s ease;
-}
-
-.model-trigger:hover {
-  color: var(--emerald-dark);
 }
 
 .model-trigger:focus-visible {
   outline: 2px solid var(--emerald);
   outline-offset: 2px;
-}
-
-.model-info-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--emerald-soft);
-  border: 1px solid rgba(63, 174, 90, 0.45);
-  color: var(--emerald-dark);
-  font-family: var(--font-heading);
-  font-size: 10.5px;
-  font-weight: 800;
-  flex-shrink: 0;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.model-trigger:hover .model-info-dot {
-  background: var(--emerald);
-  color: #ffffff;
 }
 
 .model-modal {

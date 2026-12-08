@@ -649,7 +649,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'model-trigger';
-          btn.innerHTML = '<span>' + td.innerHTML + '</span><span class="model-info-dot" aria-hidden="true">i</span>';
+          btn.innerHTML = td.innerHTML;
           btn.setAttribute('aria-label', 'Show summary for ' + modelName);
           btn.addEventListener('click', () => {
             modalBadge.textContent = info.badge;
