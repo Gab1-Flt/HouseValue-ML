@@ -146,7 +146,7 @@ Starting from 8 raw columns, feature engineering produces 26 features. We then b
 *Figure 6: (a) PyTorch MLP training vs. validation MSE with Early Stopping at epoch 77 (best validation MSE = 0.2040). (b) Standardized LASSO (L1) weights setting 3 redundant features out of 26 to zero.*
 
 - In Fig. 6a, our PyTorch MLP (128, 64, and 32 hidden units) uses ReLU activations, He initialization, 15% Dropout, L2 weight decay in Adam, and Early Stopping. The best checkpoint is saved at epoch 77 with no overfitting. Validation loss sits slightly below training loss because Dropout is active during training and turned off during evaluation.
-- In Fig. 6b, the L1 penalty in LASSO performs automatic feature selection by setting 3 redundant features (`Dist_LA`, `Dist_SD`, and `GeoClusterSim_8`) to exact zero while placing the highest weights on `BedroomsRatio`, `RoomsPerPerson`, `MedInc`, and `Dist_Coast`.
+- In Fig. 6b, we see the standardized weights learned by LASSO (L1) on a common scale: green bars push prices up (such as `MedInc` and `RoomsPerPerson`), while red bars pull prices down (such as distance to the coast `Dist_Coast` and major cities). Thanks to the L1 penalty, LASSO automatically filters out redundancy and sets exactly 3 out of 26 features to zero (`Dist_LA`, `Dist_SD`, and `GeoClusterSim_8`).
 
 ### Part 3: Residual Diagnostics, Spatial Error Map, and Exact TreeSHAP
 
