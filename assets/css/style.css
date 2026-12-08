@@ -831,6 +831,266 @@ body {
 }
 
 /* ==========================================================================
+   Interactive End-to-End Pipeline (Section III)
+   ========================================================================== */
+.pipeline-interactive {
+  margin: 24px 0 28px;
+  padding: 20px 18px 18px;
+  background: #f9fafb;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+}
+
+.pipe-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pipe-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--navy-deep);
+}
+
+.pipe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(63, 174, 90, 0.35);
+  color: var(--emerald-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.pipe-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.pipe-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background: #ffffff;
+  border: 2px solid var(--stage-color, var(--navy-deep));
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.pipe-stage:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(7, 25, 45, 0.12);
+}
+
+.pipe-stage:focus-visible {
+  outline: 3px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+.pipe-stage.is-selected {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(63, 174, 90, 0.24);
+  border-color: var(--emerald);
+}
+
+.pipe-stage:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--emerald);
+  font-weight: 800;
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pipe-stage-head {
+  background: var(--stage-color, var(--navy-deep));
+  color: #ffffff;
+  padding: 9px 10px;
+  border-radius: 9px 9px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.pipe-stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.8px;
+  line-height: 1.35;
+  color: var(--text-body);
+  flex: 1;
+}
+
+.pipe-stage-list li {
+  margin: 0;
+  padding-left: 10px;
+  position: relative;
+}
+
+.pipe-stage-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--stage-color, var(--emerald));
+  font-weight: 700;
+}
+
+.pipe-stage-cta {
+  padding: 6px 10px;
+  border-top: 1px solid var(--border-light);
+  font-family: var(--font-heading);
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--emerald-dark);
+  text-align: center;
+  background: #fafcfd;
+  border-radius: 0 0 10px 10px;
+}
+
+.pipe-stage.is-selected .pipe-stage-cta {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.pipe-detail-panel {
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1.5px solid var(--emerald);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(7, 25, 45, 0.08);
+  animation: pipeFadeIn 0.2s ease;
+}
+
+.pipe-detail-panel[hidden] {
+  display: none;
+}
+
+@keyframes pipeFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pipe-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pipe-detail-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--navy-deep);
+}
+
+.pipe-detail-close {
+  border: 1px solid var(--border-light);
+  background: #f6f8fa;
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pipe-detail-close:hover {
+  background: var(--navy-deep);
+  color: #ffffff;
+  border-color: var(--navy-deep);
+}
+
+.pipe-concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pipe-concept-card {
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--emerald);
+  border-radius: 9px;
+}
+
+.pipe-concept-term {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy-deep);
+  margin-bottom: 4px;
+}
+
+.pipe-concept-desc {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.52;
+  color: var(--text-body);
+}
+
+.pipe-caption {
+  margin: 12px auto 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .pipe-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pipe-stage:not(:last-child)::after {
+    display: none;
+  }
+  .pipe-concepts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pipe-track {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Print / PDF Export Styling (Clean Academic Submission)
    ========================================================================== */
 @media print {

@@ -167,6 +167,302 @@
         wrapper.appendChild(table);
       });
 
+      // 3b. Upgrade Figure 4 (00_pipeline_architecture.png) into an interactive clickable pipeline
+      const PIPELINE_STAGES = [
+        {
+          id: 'stage-1',
+          title: '1. DATA & SPLIT',
+          color: '#07192d',
+          bullets: [
+            '20,640 CA Districts',
+            '8 Raw Attributes',
+            'Stratified 80 / 20 Split',
+            '(5 MedInc Quantiles)',
+            'Test Set Locked',
+          ],
+          heading: 'Stage 1 — Data Partitioning & Anti-Leakage Setup',
+          concepts: [
+            {
+              term: 'Census Block Groups (20,640 Districts)',
+              desc: 'Each row is a California neighborhood (600–3,000 residents) from the 1990 U.S. Census with 8 numeric features and 0 missing values.',
+            },
+            {
+              term: 'Stratified 80 / 20 Split (5 MedInc Quantiles)',
+              desc: 'Median income is binned into 5 equal quantiles before splitting so Train (16,512) and Test (4,128) preserve the exact same wealth distribution.',
+            },
+            {
+              term: 'Locked Test Set (Zero Data Leakage)',
+              desc: 'The 20% hold-out test set is sealed until final evaluation — never used to fit scalers, cluster centers, or choose the winning model.',
+            },
+            {
+              term: 'Reproducibility (random_state = 42)',
+              desc: 'All splits, cross-validation folds, K-Means seeds, and PyTorch weight initializations are fixed so every metric is 100% reproducible.',
+            },
+          ],
+        },
+        {
+          id: 'stage-2',
+          title: '2. FEATURE ENG.',
+          color: '#083b66',
+          bullets: [
+            '8 → 26 Features',
+            '2 Housing Ratios',
+            '6 Haversine Distances',
+            '10 K-Means RBF (Train)',
+            'Heavy-Tail Clean + Scale',
+          ],
+          heading: 'Stage 2 — Leak-Free Feature Engineering & Preprocessing',
+          concepts: [
+            {
+              term: 'Housing Ratios (BedroomsRatio, RoomsPerPerson)',
+              desc: 'Breaks the r = 0.85 collinearity between AveRooms and AveBedrms and directly measures living space per resident.',
+            },
+            {
+              term: 'Haversine Distances (6 km Features)',
+              desc: 'Computes exact spherical great-circle distances (km) to San Francisco, San Jose, Los Angeles, San Diego, nearest hub (MinHubDist), and Pacific coast (Dist_Coast).',
+            },
+            {
+              term: 'K-Means Geographic RBF Similarities (k = 10)',
+              desc: 'Fits 10 geographic clusters strictly on X_train coordinates and converts distances via Gaussian RBF exp(-0.5 * d²) into smooth [0, 1] proximity scores.',
+            },
+            {
+              term: 'Heavy-Tail Cleaner & StandardScaler',
+              desc: 'Applies train-fitted 0.5%–99.5% quantile clipping, log1p compression, zero-centering, and unit-variance scaling to protect linear models and the MLP from extreme outliers (AveOccup = 1,243).',
+            },
+          ],
+        },
+        {
+          id: 'stage-3',
+          title: '3. MODEL SUITE',
+          color: '#0f5132',
+          bullets: [
+            'OLS, Ridge (L2), LASSO (L1)',
+            'ElasticNet (L1 + L2)',
+            'PyTorch MLP (ReLU, Dropout)',
+            'Random Forest & HistGB',
+            'XGBoost + HPO (5-Fold CV)',
+          ],
+          heading: 'Stage 3 — 10-Model Benchmark Across 3 Algorithmic Families',
+          concepts: [
+            {
+              term: 'OLS, Ridge (L2), LASSO (L1) & ElasticNet',
+              desc: 'Linear baselines comparing unregularized MSE against L2 weight decay (diffuse weights) and L1 sparsity (LASSO automatically zeroes 3 redundant features).',
+            },
+            {
+              term: 'PyTorch Tabular MLP (128 → 64 → 32 → 1)',
+              desc: 'Neural network using ReLU (prevents Sigmoid vanishing gradients), He initialization (symmetry breaking), BatchNorm, 15% Dropout, Adam + L2 weight decay, and Early Stopping (best epoch 77).',
+            },
+            {
+              term: 'Random Forest & HistGradientBoosting (L2 vs. L1)',
+              desc: 'Depth-regularized parallel bagging trees vs. sequential gradient boosting comparing outlier-sensitive L2 (MSE) loss against outlier-robust L1 (MAE) loss.',
+            },
+            {
+              term: 'XGBoost + Hyperparameter Optimization (HPO)',
+              desc: 'Regularized boosted trees whose hyperparameters (learning_rate, max_depth, colsample_bytree, reg_lambda) are tuned via 18-iteration RandomizedSearchCV on 5-fold CV.',
+            },
+          ],
+        },
+        {
+          id: 'stage-4',
+          title: '4. EVALUATION',
+          color: '#198754',
+          bullets: [
+            'Strict CV RMSE Selection',
+            'Train vs 5-Fold CV R²',
+            'Spatial GroupKFold CV',
+            'Residual & Spatial Maps',
+            '3 Ablation Studies',
+          ],
+          heading: 'Stage 4 — Rigorous Validation, Diagnostics & Ablations',
+          concepts: [
+            {
+              term: 'Strict 5-Fold CV RMSE Selection',
+              desc: 'The champion model is chosen solely on lowest 5-fold cross-validation RMSE on X_train, preventing Test Set Selection Bias.',
+            },
+            {
+              term: 'Train vs. 5-Fold CV R² (Overfitting Audit)',
+              desc: 'Tracking training and validation scores side by side quantifies variance (e.g., PyTorch MLP achieves the tightest non-linear gap at 0.0332).',
+            },
+            {
+              term: 'Spatial GroupKFold Cross-Validation',
+              desc: 'Holds out entire K-Means geographic regions at once to measure true extrapolation to unseen parts of California (0.6925 RMSE).',
+            },
+            {
+              term: 'Residual Diagnostics & 3 Ablation Studies',
+              desc: 'Residual and spatial error maps expose the 500k cap, while ablations isolate Feature Engineering (-26.9% MLP), censoring (38.1k vs. 69.8k USD), and RF regularization.',
+            },
+          ],
+        },
+        {
+          id: 'stage-5',
+          title: '5. CHAMPION & API',
+          color: '#3fae5a',
+          bullets: [
+            'XGBoost (HPO Tuned)',
+            'Test RMSE: 40,248 USD',
+            'Test MAE: 25,847 USD',
+            'Test R²: 0.8788',
+            'TreeSHAP + Live Predict',
+          ],
+          heading: 'Stage 5 — Champion Performance, Explainability & Inference',
+          concepts: [
+            {
+              term: 'Champion: XGBoost (HPO Tuned)',
+              desc: 'Reaches 40,248 USD Test RMSE (-46.0% vs. Stage A linear baseline), 25,847 USD MAE, and 0.8788 R² — confirming tree superiority on tabular data (Grinsztajn et al., 2022).',
+            },
+            {
+              term: 'Exact TreeSHAP Explainability',
+              desc: 'Decomposes predictions into exact dollar impacts per feature, proving 3 of the top 4 drivers (Dist_Coast, RoomsPerPerson, MinHubDist) are our engineered features.',
+            },
+            {
+              term: 'Raw Permutation Feature Importance',
+              desc: 'Shuffling Latitude or Longitude on X_test drops R² by > 0.63 each, confirming that 2D spatial interactions dominate California real estate pricing.',
+            },
+            {
+              term: 'Persisted Inference API (predict_house_value)',
+              desc: 'Saved joblib pipeline returning real-time USD estimates for any 8-feature district dictionary (403,419 USD Coastal Bay Area vs. 79,185 USD Central Valley).',
+            },
+          ],
+        },
+      ];
+
+      content.querySelectorAll('p').forEach((p) => {
+        const pipeImg = p.querySelector('img[src*="00_pipeline_architecture"]');
+        if (!pipeImg) return;
+        const captionEl = p.querySelector('em');
+        const captionText = captionEl ? captionEl.textContent : '';
+
+        const container = document.createElement('div');
+        container.className = 'pipeline-interactive';
+        container.setAttribute('aria-label', 'Interactive end-to-end machine learning pipeline');
+
+        const topbar = document.createElement('div');
+        topbar.className = 'pipe-topbar';
+        topbar.innerHTML =
+          '<h4 class="pipe-title">HouseValue-ML — End-to-End Leak-Free Machine Learning Pipeline</h4>' +
+          '<span class="pipe-hint">Interactive · Click any stage to inspect key concepts</span>';
+        container.appendChild(topbar);
+
+        const track = document.createElement('div');
+        track.className = 'pipe-track';
+
+        const panel = document.createElement('div');
+        panel.className = 'pipe-detail-panel';
+        panel.id = 'pipeDetailPanel';
+        panel.hidden = true;
+
+        let activeId = null;
+        const stageButtons = [];
+
+        function renderPanel(stage) {
+          panel.innerHTML = '';
+          const hdr = document.createElement('div');
+          hdr.className = 'pipe-detail-header';
+          const title = document.createElement('h5');
+          title.className = 'pipe-detail-title';
+          title.textContent = stage.heading;
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'pipe-detail-close';
+          closeBtn.textContent = 'Close ×';
+          closeBtn.addEventListener('click', () => {
+            activeId = null;
+            panel.hidden = true;
+            stageButtons.forEach((b) => {
+              b.classList.remove('is-selected');
+              b.setAttribute('aria-expanded', 'false');
+              const c = b.querySelector('.pipe-stage-cta');
+              if (c) c.textContent = 'Click to explain';
+            });
+          });
+          hdr.appendChild(title);
+          hdr.appendChild(closeBtn);
+          panel.appendChild(hdr);
+
+          const grid = document.createElement('div');
+          grid.className = 'pipe-concepts-grid';
+          stage.concepts.forEach((c) => {
+            const card = document.createElement('div');
+            card.className = 'pipe-concept-card';
+            const term = document.createElement('div');
+            term.className = 'pipe-concept-term';
+            term.textContent = c.term;
+            const desc = document.createElement('p');
+            desc.className = 'pipe-concept-desc';
+            desc.textContent = c.desc;
+            card.appendChild(term);
+            card.appendChild(desc);
+            grid.appendChild(card);
+          });
+          panel.appendChild(grid);
+          panel.hidden = false;
+        }
+
+        PIPELINE_STAGES.forEach((stage) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pipe-stage';
+          btn.style.setProperty('--stage-color', stage.color);
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-controls', 'pipeDetailPanel');
+
+          const head = document.createElement('div');
+          head.className = 'pipe-stage-head';
+          head.textContent = stage.title;
+
+          const ul = document.createElement('ul');
+          ul.className = 'pipe-stage-list';
+          stage.bullets.forEach((b) => {
+            const li = document.createElement('li');
+            li.textContent = b;
+            ul.appendChild(li);
+          });
+
+          const cta = document.createElement('div');
+          cta.className = 'pipe-stage-cta';
+          cta.textContent = 'Click to explain';
+
+          btn.appendChild(head);
+          btn.appendChild(ul);
+          btn.appendChild(cta);
+
+          btn.addEventListener('click', () => {
+            if (activeId === stage.id) {
+              activeId = null;
+              panel.hidden = true;
+              btn.classList.remove('is-selected');
+              btn.setAttribute('aria-expanded', 'false');
+              cta.textContent = 'Click to explain';
+              return;
+            }
+            activeId = stage.id;
+            stageButtons.forEach((b) => {
+              const isMatch = b === btn;
+              b.classList.toggle('is-selected', isMatch);
+              b.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+              const c = b.querySelector('.pipe-stage-cta');
+              if (c) c.textContent = isMatch ? 'Viewing concepts ✓' : 'Click to explain';
+            });
+            renderPanel(stage);
+          });
+
+          stageButtons.push(btn);
+          track.appendChild(btn);
+        });
+
+        container.appendChild(track);
+        container.appendChild(panel);
+
+        if (captionText) {
+          const cap = document.createElement('p');
+          cap.className = 'pipe-caption';
+          cap.textContent = captionText;
+          container.appendChild(cap);
+        }
+
+        p.replaceWith(container);
+      });
+
       // 4. Enhance figure paragraphs (<img> + <em> caption) with framed figure styling & click-to-zoom
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
