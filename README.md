@@ -78,6 +78,7 @@ Exploratory analysis highlighted three issues in the raw dataset:
 We ran K-Means and PCA strictly on the training split to inspect the structure of the data:
 - In Fig. 3a, K-Means minimizes intra-cluster variance `V` on geographic coordinates. Using the elbow curve, we chose `k = 10` regional clusters (red crosses in Fig. 1) to create 10 RBF proximity features and to build a Spatial `GroupKFold` split.
 - In Fig. 3b and 3c, after zero-centering and scaling, PCA shows that the first two components capture 48.4% of total variance and separate Northern and Southern California, while 6 components retain 97.1% of the variance.
+- Specifically, `PC1` (26.3%) is the geographic axis (`Latitude` vs. `Longitude`) separating Northern and Southern California, `PC2` (22.1%) captures wealth and dwelling space (`AveRooms` and `MedInc`), while `PC7` (2.3%) and `PC8` (0.6%) carry almost no new variance due to strong redundancy between `AveRooms` and `AveBedrms` (0.85) and between `Latitude` and `Longitude` (-0.92).
 
 ---
 
