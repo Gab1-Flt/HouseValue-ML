@@ -702,6 +702,169 @@ body {
 }
 
 /* ==========================================================================
+   Interactive Model Quick-Summary Trigger & Native <dialog> Modal
+   ========================================================================== */
+.model-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 6px 2px 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.18s ease;
+}
+
+.model-trigger:hover {
+  color: var(--emerald-dark);
+}
+
+.model-trigger:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+.model-info-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(63, 174, 90, 0.45);
+  color: var(--emerald-dark);
+  font-family: var(--font-heading);
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.model-trigger:hover .model-info-dot {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.model-modal {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(560px, 92vw);
+  width: 100%;
+  overflow: visible;
+}
+
+.model-modal::backdrop {
+  background: rgba(6, 20, 32, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.model-modal-card {
+  margin: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 24px 60px rgba(6, 20, 32, 0.35);
+  overflow: hidden;
+}
+
+.model-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px 16px;
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-ocean) 100%);
+  color: #ffffff;
+}
+
+.model-modal-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a7f3d0;
+  margin-bottom: 4px;
+}
+
+.model-modal-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.model-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.model-modal-close:hover {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.model-modal-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.model-modal-block {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+
+.model-modal-block--highlight {
+  background: var(--emerald-soft);
+  border-color: rgba(63, 174, 90, 0.35);
+}
+
+.model-modal-label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy-ocean);
+  margin-bottom: 4px;
+}
+
+.model-modal-block--highlight .model-modal-label {
+  color: var(--emerald-dark);
+}
+
+.model-modal-block p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
    Dark Navy Footer (JEECE Signature Pattern)
    ========================================================================== */
 .site-footer {
