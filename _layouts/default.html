@@ -200,11 +200,11 @@
             '(5 MedInc Quantiles)',
             'Test Set Locked',
           ],
-          heading: 'Stage 1 — Data Partitioning & Anti-Leakage Setup',
+          heading: 'Stage 1: Data Partitioning & Anti-Leakage Setup',
           concepts: [
             {
               term: 'Census Block Groups (20,640 Districts)',
-              desc: 'Each row is a California neighborhood (600–3,000 residents) from the 1990 U.S. Census with 8 numeric features and 0 missing values.',
+              desc: 'Each row is a California neighborhood (600 to 3,000 residents) from the 1990 U.S. Census with 8 numeric features and 0 missing values.',
             },
             {
               term: 'Stratified 80 / 20 Split (5 MedInc Quantiles)',
@@ -212,7 +212,7 @@
             },
             {
               term: 'Locked Test Set (Zero Data Leakage)',
-              desc: 'The 20% hold-out test set is sealed until final evaluation — never used to fit scalers, cluster centers, or choose the winning model.',
+              desc: 'The 20% hold-out test set is sealed until final evaluation and is never used to fit scalers, cluster centers, or choose the winning model.',
             },
             {
               term: 'Reproducibility (random_state = 42)',
@@ -231,7 +231,7 @@
             '10 K-Means RBF (Train)',
             'Heavy-Tail Clean + Scale',
           ],
-          heading: 'Stage 2 — Leak-Free Feature Engineering & Preprocessing',
+          heading: 'Stage 2: Leak-Free Feature Engineering & Preprocessing',
           concepts: [
             {
               term: 'Housing Ratios (BedroomsRatio, RoomsPerPerson)',
@@ -247,7 +247,7 @@
             },
             {
               term: 'Heavy-Tail Cleaner & StandardScaler',
-              desc: 'Applies train-fitted 0.5%–99.5% quantile clipping, log1p compression, zero-centering, and unit-variance scaling to protect linear models and the MLP from extreme outliers (AveOccup = 1,243).',
+              desc: 'Applies train-fitted 0.5% to 99.5% quantile clipping, log1p compression, zero-centering, and unit-variance scaling to protect linear models and the MLP from extreme outliers (AveOccup = 1,243).',
             },
           ],
         },
@@ -262,7 +262,7 @@
             'Random Forest & HistGB',
             'XGBoost + HPO (5-Fold CV)',
           ],
-          heading: 'Stage 3 — 10-Model Benchmark Across 3 Algorithmic Families',
+          heading: 'Stage 3: 10-Model Benchmark Across 3 Algorithmic Families',
           concepts: [
             {
               term: 'OLS, Ridge (L2), LASSO (L1) & ElasticNet',
@@ -293,7 +293,7 @@
             'Residual & Spatial Maps',
             '3 Ablation Studies',
           ],
-          heading: 'Stage 4 — Rigorous Validation, Diagnostics & Ablations',
+          heading: 'Stage 4: Rigorous Validation, Diagnostics & Ablations',
           concepts: [
             {
               term: 'Strict 5-Fold CV RMSE Selection',
@@ -324,11 +324,11 @@
             'Test R²: 0.8788',
             'TreeSHAP + Live Predict',
           ],
-          heading: 'Stage 5 — Champion Performance, Explainability & Inference',
+          heading: 'Stage 5: Champion Performance, Explainability & Inference',
           concepts: [
             {
               term: 'Champion: XGBoost (HPO Tuned)',
-              desc: 'Reaches 40,248 USD Test RMSE (-46.0% vs. Stage A linear baseline), 25,847 USD MAE, and 0.8788 R² — confirming tree superiority on tabular data (Grinsztajn et al., 2022).',
+              desc: 'Reaches 40,248 USD Test RMSE (-46.0% vs. Stage A linear baseline), 25,847 USD MAE, and 0.8788 R², confirming tree superiority on tabular data (Grinsztajn et al., 2022).',
             },
             {
               term: 'Exact TreeSHAP Explainability',
@@ -359,7 +359,7 @@
         const topbar = document.createElement('div');
         topbar.className = 'pipe-topbar';
         topbar.innerHTML =
-          '<h4 class="pipe-title">HouseValue-ML — End-to-End Leak-Free Machine Learning Pipeline</h4>';
+          '<h4 class="pipe-title">HouseValue-ML: End-to-End Leak-Free Machine Learning Pipeline</h4>';
         container.appendChild(topbar);
 
         const track = document.createElement('div');
@@ -385,7 +385,7 @@
           badge.textContent = 'STAGE 0' + (stageIdx + 1);
           const title = document.createElement('h5');
           title.className = 'pipe-detail-title';
-          title.textContent = stage.heading.replace(/^Stage \d+ — /, '');
+          title.textContent = stage.heading.replace(/^Stage \d+: /, '');
           wrap.appendChild(badge);
           wrap.appendChild(title);
 
