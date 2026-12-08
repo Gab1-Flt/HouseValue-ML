@@ -648,6 +648,28 @@
           });
         }
       }
+
+      // 7. Invisible click trigger on "97.64" (AveOccup skewness) to open the skewness chart in the lightbox
+      if (lightbox && lightboxImg && lightboxCaption) {
+        content.querySelectorAll('tbody td').forEach((td) => {
+          if (td.textContent.trim() !== '97.64') return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'model-trigger';
+          btn.innerHTML = td.innerHTML;
+          btn.setAttribute('aria-label', 'Show AveOccup skewness distribution chart');
+          btn.addEventListener('click', () => {
+            lightboxImg.src = "{{ '/assets/figures/02b_aveoccup_skewness.png' | relative_url }}";
+            lightboxImg.alt = 'AveOccup skewness before and after HeavyTailCleaner';
+            lightboxCaption.textContent =
+              'AveOccup skewness illustration: (a) 99% of districts sit between 1.5 and 5.4 persons per household while extreme outliers up to 1,243.3 stretch the tail to skewness 97.64; (b) after HeavyTailCleaner (0.5% to 99.5% clip + log1p), skewness drops to 0.35.';
+            lightbox.hidden = false;
+            document.body.style.overflow = 'hidden';
+          });
+          td.innerHTML = '';
+          td.appendChild(btn);
+        });
+      }
     })();
   </script>
 </body>

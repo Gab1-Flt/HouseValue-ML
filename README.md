@@ -59,9 +59,6 @@ Our project, HouseValue-ML, predicts California real estate prices as a continuo
 | `Longitude` | Degrees West | -119.5697 | -118.4900 | -114.3100 | -0.30 | -0.0460 |
 | **`MedHouseVal`** | **Target (100k USD)** | **2.0686** | **1.7970** | **5.0000** | **0.98** | **1.0000** |
 
-![AveOccup Skewness Before and After HeavyTailCleaner](assets/figures/02b_aveoccup_skewness.png)
-*Heavy-tail skewness illustration on `AveOccup`: (a) 99% of districts sit between 1.5 and 5.4 persons per household, while a few extreme outliers up to 1,243.3 stretch the right tail to a skewness of 97.64; (b) after `HeavyTailCleaner` (0.5% to 99.5% clipping plus `log1p`), the distribution becomes nearly symmetric (skewness 0.35).*
-
 ![Spatial Distribution of California Median House Values and K-Means Centroids](assets/figures/01_california_housing_map.png)
 *Figure 1: Spatial map of the 20,640 California districts (color = median price, size = population) with the 10 K-Means cluster centers fitted on the training set.*
 
