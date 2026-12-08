@@ -55,15 +55,15 @@
 ### Spatial Distribution, Target Censoring & Correlations
 
 ![Spatial Distribution of California Median House Values and K-Means Centroids](assets/figures/01_california_housing_map.png)
-*Figure 1: Spatial map of California districts (`n = 20,640`) colored by median price, with `k = 10` K-Means centroids fitted on `X_train`.*
+*Figure 1: Each dot is one of the 20,640 California districts (color = median price, size = population), overlaid with the 10 K-Means geographic cluster centers fitted on the training set. High-value markets cluster tightly along the Pacific coast (Bay Area, Los Angeles, San Diego), while the inland Central Valley remains much more affordable.*
 
 ![Target Distribution and Enriched Correlation Matrix](assets/figures/02_target_distribution_and_correlations.png)
-*Figure 2: (a) Artificial `500,000 USD` census cap (`992` blocks, `4.81%`); (b) Correlation matrix including `Dist_Coast` and `BedroomsRatio`.*
+*Figure 2: (a) Distribution of median house values revealing an artificial census ceiling at 500,000 USD affecting 992 districts (4.81%). (b) Correlation matrix showing that income (`MedInc`, +0.69) and engineered coastal distance (`Dist_Coast`) drive linear signal, whereas raw `Latitude` and `Longitude` alone show near-zero linear correlation.*
 
 ### Unsupervised Structure: K-Means & PCA
 
 ![Unsupervised EDA: K-Means Elbow and PCA](assets/figures/03_unsupervised_eda_pca_kmeans.png)
-*Figure 3: (a) K-Means elbow curve (`k = 10` clusters); (b) 2D PCA projection (`48.4%` variance); (c) Cumulative variance (`6` components = `97.1%`).*
+*Figure 3: (a) K-Means elbow curve on geographic coordinates showing why `k = 10` clusters offers the best compact regional split. (b) 2D PCA projection separating Northern and Southern California (48.4% of variance), while (c) confirms that 6 components retain 97.1% of total feature variance.*
 
 ---
 
@@ -72,7 +72,7 @@
 ### End-to-End Leak-Free Pipeline
 
 ![End-to-End Leak-Free Machine Learning Pipeline](assets/figures/00_pipeline_architecture.png)
-*Figure 4: Modular 5-stage pipeline (`src/` + `train.py`) with stratified splitting, train-only fitting, and strict 5-Fold CV selection.*
+*Figure 4: Overview of our 5-stage leak-free workflow from stratified 80/20 splitting and train-only feature engineering (8 -> 26 features) to 10-model benchmarking, strict 5-Fold CV champion selection, and live inference.*
 
 ### Feature Engineering (`8` Raw -> `26` Features)
 
@@ -111,27 +111,27 @@
 | **LASSO Regression (L1)** | 0.7045 | 0.6282 ± 0.0101 | 0.7031 | 0.6949 | 45,722 | 61,903 | 0.7133 | 0.0015 |
 
 ![Full 10-Model Benchmark and Overfitting Check](assets/figures/04_model_comparison.png)
-*Figure 5: (a) Test RMSE across all 10 models; (b) Train R² vs. 5-Fold CV R² generalization check.*
+*Figure 5: (a) Test RMSE across all 10 models (shorter bars = lower error): HPO-tuned XGBoost leads at 40,248 USD, with all tree ensembles outperforming the PyTorch MLP (46,193 USD) and linear baselines (~61,500 USD). (b) Train R² vs. 5-Fold CV R² compares fitting strength against generalization, highlighting the MLP's tightest non-linear gap (0.0332) and XGBoost's highest CV R² (0.8642).*
 
 ### Deep Learning Curve & LASSO Feature Selection
 
 ![PyTorch MLP Learning Curve and LASSO L1 Sparsity](assets/figures/05_mlp_learning_curve_and_lasso.png)
-*Figure 6: (a) PyTorch MLP Early Stopping (best epoch `77`, val MSE `0.2040`); (b) LASSO L1 zeroing `3` redundant features (`Dist_LA`, `Dist_SD`, `GeoClusterSim_8`).*
+*Figure 6: (a) PyTorch MLP training vs. validation MSE converging smoothly to its Early Stopping optimum at epoch 77 (validation sits slightly below training because 15% Dropout is active only during training). (b) Standardized LASSO (L1) weights showing automatic feature selection that zeroes 3 redundant features out of 26.*
 
 ### Residual Diagnostics & Spatial Error Map
 
 ![Predicted vs Actual, Residuals, and Spatial Error Map](assets/figures/06_predicted_vs_actual_and_residuals.png)
-*Figure 7: (a) Predicted vs. actual (`R² = 0.8788`); (b) Residuals exposing the `500k` censoring diagonal; (c) Spatial map of test absolute errors.*
+*Figure 7: (a) Predicted vs. actual prices for HPO XGBoost (`Test R² = 0.8788`), showing tight alignment until the vertical 5.0 census cap. (b) Residuals stay centered around zero except for the sharp diagonal censoring line (`5.0 - Predicted`), and (c) maps the largest absolute errors directly onto luxury coastal corridors.*
 
 ### Explainability: Exact TreeSHAP & Permutation Importance
 
 ![Exact TreeSHAP Summary and Permutation Importance](assets/figures/07_shap_and_permutation_importance.png)
-*Figure 8: (a) Exact TreeSHAP summary (3 of the top 4 drivers are engineered features: `Dist_Coast`, `RoomsPerPerson`, `MinHubDist`); (b) Raw permutation importance.*
+*Figure 8: (a) Exact TreeSHAP beeswarm plot showing how much each feature pushes predictions up or down in 100k USD (3 of the top 4 drivers are our engineered features: `Dist_Coast`, `RoomsPerPerson`, `MinHubDist`). (b) Raw permutation importance confirms that shuffling `Latitude` or `Longitude` drops R² by over 0.63 each.*
 
 ### Scientific Ablation Studies
 
 ![Feature Engineering and Censoring Ablation Studies](assets/figures/08_ablation_studies.png)
-*Figure 9: (a) Feature Engineering ablation (`-26.9%` MLP, `-15.8%` Linear, `-5.4%` XGBoost); (b) `500,000 USD` censoring ablation.*
+*Figure 9: (a) Feature Engineering ablation quantifying the Test RMSE drop from 8 raw to 26 engineered features (-26.9% MLP, -15.8% Linear, -5.4% XGBoost). (b) Census censoring ablation proving error nearly doubles on the 4.81% capped districts (69,780 USD vs. 38,130 USD on uncapped districts).*
 
 | Ablation Study | Comparison | Measured Impact |
 | :--- | :--- | :--- |
