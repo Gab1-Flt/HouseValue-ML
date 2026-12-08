@@ -22,7 +22,11 @@
 | **VI** | [**Conclusion**](#vi-conclusion) | Key takeaways, limitations & future directions |
 | **VII** | [**Final Result & End-to-End Verification**](#vii-final-result--end-to-end-verification) | Champion model scorecard, live predictions & verified console proof |
 
-> **Presentation Video (Under 10 Minutes):** `[Insert YouTube / Video Walkthrough Link Here]`
+> **Presentation Video (Under 10 Minutes):** [Watch on YouTube](https://www.youtube.com/watch?v=2HIjsTLB-lU)
+
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/2HIjsTLB-lU" title="HouseValue-ML Presentation Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
 
 ---
 
