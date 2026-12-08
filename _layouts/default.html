@@ -340,7 +340,7 @@
         topbar.className = 'pipe-topbar';
         topbar.innerHTML =
           '<h4 class="pipe-title">HouseValue-ML — End-to-End Leak-Free Machine Learning Pipeline</h4>' +
-          '<span class="pipe-hint">Interactive · Click any stage to inspect key concepts</span>';
+          '<span class="pipe-hint"><span class="pipe-hint-dot" aria-hidden="true"></span>Select any stage to inspect concepts</span>';
         container.appendChild(topbar);
 
         const track = document.createElement('div');
@@ -353,14 +353,23 @@
 
         let activeId = null;
         const stageButtons = [];
+        const STAGE_ENDS = ['#0d2e4f', '#0d5488', '#197349', '#25a366', '#4dc76b'];
 
-        function renderPanel(stage) {
+        function renderPanel(stage, stageIdx) {
           panel.innerHTML = '';
           const hdr = document.createElement('div');
           hdr.className = 'pipe-detail-header';
+          const wrap = document.createElement('div');
+          wrap.className = 'pipe-detail-heading-wrap';
+          const badge = document.createElement('span');
+          badge.className = 'pipe-detail-badge';
+          badge.textContent = 'STAGE 0' + (stageIdx + 1);
           const title = document.createElement('h5');
           title.className = 'pipe-detail-title';
-          title.textContent = stage.heading;
+          title.textContent = stage.heading.replace(/^Stage \d+ — /, '');
+          wrap.appendChild(badge);
+          wrap.appendChild(title);
+
           const closeBtn = document.createElement('button');
           closeBtn.type = 'button';
           closeBtn.className = 'pipe-detail-close';
@@ -371,11 +380,9 @@
             stageButtons.forEach((b) => {
               b.classList.remove('is-selected');
               b.setAttribute('aria-expanded', 'false');
-              const c = b.querySelector('.pipe-stage-cta');
-              if (c) c.textContent = 'Click to explain';
             });
           });
-          hdr.appendChild(title);
+          hdr.appendChild(wrap);
           hdr.appendChild(closeBtn);
           panel.appendChild(hdr);
 
@@ -398,17 +405,24 @@
           panel.hidden = false;
         }
 
-        PIPELINE_STAGES.forEach((stage) => {
+        PIPELINE_STAGES.forEach((stage, stageIdx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'pipe-stage';
           btn.style.setProperty('--stage-color', stage.color);
+          btn.style.setProperty('--stage-color-end', STAGE_ENDS[stageIdx] || stage.color);
           btn.setAttribute('aria-expanded', 'false');
           btn.setAttribute('aria-controls', 'pipeDetailPanel');
 
           const head = document.createElement('div');
           head.className = 'pipe-stage-head';
-          head.textContent = stage.title;
+          const num = document.createElement('span');
+          num.className = 'pipe-stage-num';
+          num.textContent = '0' + (stageIdx + 1);
+          const label = document.createElement('span');
+          label.textContent = stage.title.replace(/^\d+\.\s*/, '');
+          head.appendChild(num);
+          head.appendChild(label);
 
           const ul = document.createElement('ul');
           ul.className = 'pipe-stage-list';
@@ -418,13 +432,8 @@
             ul.appendChild(li);
           });
 
-          const cta = document.createElement('div');
-          cta.className = 'pipe-stage-cta';
-          cta.textContent = 'Click to explain';
-
           btn.appendChild(head);
           btn.appendChild(ul);
-          btn.appendChild(cta);
 
           btn.addEventListener('click', () => {
             if (activeId === stage.id) {
@@ -432,7 +441,6 @@
               panel.hidden = true;
               btn.classList.remove('is-selected');
               btn.setAttribute('aria-expanded', 'false');
-              cta.textContent = 'Click to explain';
               return;
             }
             activeId = stage.id;
@@ -440,10 +448,8 @@
               const isMatch = b === btn;
               b.classList.toggle('is-selected', isMatch);
               b.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
-              const c = b.querySelector('.pipe-stage-cta');
-              if (c) c.textContent = isMatch ? 'Viewing concepts ✓' : 'Click to explain';
             });
-            renderPanel(stage);
+            renderPanel(stage, stageIdx);
           });
 
           stageButtons.push(btn);
