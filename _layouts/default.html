@@ -28,11 +28,11 @@
       <div class="nav-links" id="navLinks">
         <a href="#team" class="nav-link">Team</a>
         <a href="#i-introduction" class="nav-link">Intro</a>
-        <a href="#ii-datasets" class="nav-link">Datasets</a>
+        <a href="#ii-datasets--unsupervised-eda" class="nav-link">Datasets</a>
         <a href="#iii-methodology" class="nav-link">Methodology</a>
-        <a href="#iv-evaluation--analysis" class="nav-link">Evaluation</a>
+        <a href="#iv-evaluation-ablations--interpretability" class="nav-link">Evaluation</a>
         <a href="#v-related-work--references" class="nav-link">References</a>
-        <a href="#vi-conclusion--next-steps" class="nav-link">Conclusion</a>
+        <a href="#vi-conclusion--discussion" class="nav-link">Conclusion</a>
       </div>
 
       <a href="https://github.com/Gab1-Flt/HouseValue-ML" target="_blank" rel="noopener noreferrer" class="nav-cta">
@@ -69,7 +69,7 @@
             <path d="m19 12-7 7-7-7"></path>
           </svg>
         </a>
-        <a href="#iv-evaluation--analysis" class="btn btn-ghost">
+        <a href="#iv-evaluation-ablations--interpretability" class="btn btn-ghost">
           <span>View Model Benchmark</span>
         </a>
       </div>
@@ -81,20 +81,20 @@
           <div class="kpi-label">Census Block Groups</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-value">8</div>
-          <div class="kpi-label">Socioeconomic &amp; Geo Features</div>
+          <div class="kpi-value">8 &rarr; 26</div>
+          <div class="kpi-label">Engineered Features</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-value kpi-value--accent">0.8484</div>
+          <div class="kpi-value kpi-value--accent">0.8788</div>
           <div class="kpi-label">Best Test R&sup2; Score</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-value">44,571 USD</div>
-          <div class="kpi-label">Best Test RMSE</div>
+          <div class="kpi-value">40,248 USD</div>
+          <div class="kpi-label">Best Test RMSE (XGBoost HPO)</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-value kpi-value--accent">-40.2%</div>
-          <div class="kpi-label">RMSE vs Linear Baseline</div>
+          <div class="kpi-value kpi-value--accent">-46.0%</div>
+          <div class="kpi-label">RMSE vs Stage A Linear</div>
         </div>
       </div>
     </div>
