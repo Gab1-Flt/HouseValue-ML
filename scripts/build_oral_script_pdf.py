@@ -157,7 +157,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 
 <div class="banner">
   <div class="eyebrow">Script de Soutenance Orale — Synchronisé avec le Blog HouseValue-ML</div>
-  <h1>Discours Mot pour Mot (7 min 30) et Réponses aux Questions Pièges</h1>
+  <h1>Discours Mot pour Mot (7 min 15) et Réponses aux Questions Pièges</h1>
   <p>Le blog à l'écran reste purement visuel (schémas, tableaux, figures). Ce document contient exactement ce que tu dois dire à l'oral, y compris tous les liens avec les modules du cours ITE 351.</p>
 </div>
 
@@ -184,15 +184,14 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">2. Section II — Données et Figures 1 et 2 (Carte, Plafond 500k, Corrélations)</div>
-    <div class="time">1:00 à 2:00 (1 min)</div>
+    <div class="time">1:00 à 1:45 (45 sec)</div>
   </div>
   <div class="gesture-bar">
-    <strong>À l'écran :</strong> Tableau descriptif, Figure 1 (carte de Californie) et Figure 2 (histogramme + matrice de corrélation).
+    <strong>À l'écran :</strong> Tableau Dataset Profile, Figure 1 (carte de Californie) et Figure 2 (plafond 500k + corrélations).
   </div>
   <div class="speech-body">
-    <p>« En explorant le jeu de données avant tout entraînement, nous avons identifié trois difficultés majeures qui correspondent exactement aux notions de <span class="kw">noisy data, special cases et measurement errors vues au Module 3</span>. »</p>
-    <p>« D'abord, sur la Figure 1, les prix élevés se concentrent le long du littoral — Baie de San Francisco, Los Angeles et San Diego — face à une vallée centrale beaucoup moins chère. C'est une relation géographique fortement non linéaire : sur la matrice de corrélation (Figure 2b), Latitude et Longitude prises isolément ont une corrélation linéaire quasi nulle, alors que notre variable construite Dist_Coast présente une forte corrélation négative avec le prix. »</p>
-    <p>« Deuxièmement, sur la Figure 2a, on voit un mur net à 5.0 : exactement <span class="kw">992 districts, soit 4,81 pour cent des données</span>, sont artificiellement plafonnés à 500 000 USD par le recensement. C'est une censure à droite qui crée une erreur de mesure irréductible. Troisièmement, le tableau montre des queues lourdes extrêmes — une asymétrie de 97,64 sur AveOccup et 20,70 sur AveRooms — ainsi qu'une multicolinéarité de 0.85 entre AveRooms et AveBedrms. »</p>
+    <p>« Avant tout modèle, notre analyse exploratoire a révélé trois pièges qui illustrent les <span class="kw">noisy data et measurement errors du Module 3</span>. »</p>
+    <p>« D'abord, sur la Figure 1, les prix élevés se concentrent sur le littoral — San Francisco, Los Angeles, San Diego — face à une vallée centrale moins chère : d'où une corrélation linéaire quasi nulle pour Latitude et Longitude, contrairement à notre variable Dist_Coast (Figure 2b). Ensuite, la Figure 2a montre un plafond artificiel à 500 000 USD sur <span class="kw">992 districts (4,81 pour cent)</span>, créant un bruit irréductible. Enfin, le tableau Dataset Profile indique zéro valeur manquante et un revenu médian dominant (+0.69), mais des queues lourdes extrêmes (asymétrie 97,6 sur AveOccup) et une colinéarité de 0.85 entre AveRooms et AveBedrms. »</p>
   </div>
 </div>
 
@@ -200,7 +199,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">3. Section II — Figure 3 (K-Means et PCA : Apprentissage Non Supervisé)</div>
-    <div class="time">2:00 à 2:45 (45 sec)</div>
+    <div class="time">1:45 à 2:30 (45 sec)</div>
   </div>
   <div class="gesture-bar">
     <strong>À l'écran :</strong> Figure 3 (courbe du coude K-Means à gauche, projection PCA 2D au centre, variance cumulée à droite).
@@ -216,7 +215,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">4. Section III — Figure 4 (Schéma du Pipeline) et Tableaux Méthodologie</div>
-    <div class="time">2:45 à 3:45 (1 min)</div>
+    <div class="time">2:30 à 3:30 (1 min)</div>
   </div>
   <div class="gesture-bar">
     <strong>À l'écran :</strong> Figure 4 (les 5 blocs du pipeline bleu et vert), tableau des 26 variables et tableau des 10 modèles.
@@ -231,7 +230,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">5. Section IV — Tableau des 10 Modèles et Figure 5 (Benchmark et Overfitting)</div>
-    <div class="time">3:45 à 5:00 (1 min 15)</div>
+    <div class="time">3:30 à 4:45 (1 min 15)</div>
   </div>
   <div class="gesture-bar">
     <strong>À l'écran :</strong> Tableau complet des 10 modèles et Figure 5 (barres RMSE à gauche, Train R2 contre CV R2 à droite).
@@ -247,7 +246,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">6. Section IV — Figure 6 (PyTorch MLP Early Stopping et LASSO L1)</div>
-    <div class="time">5:00 à 5:40 (40 sec)</div>
+    <div class="time">4:45 à 5:25 (40 sec)</div>
   </div>
   <div class="gesture-bar">
     <strong>À l'écran :</strong> Figure 6 (courbe de perte Train contre Validation à gauche, poids LASSO à droite).
@@ -262,7 +261,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">7. Section IV — Figures 7 et 8 (Résidus, Carte des Erreurs et TreeSHAP)</div>
-    <div class="time">5:40 à 6:40 (1 min)</div>
+    <div class="time">5:25 à 6:25 (1 min)</div>
   </div>
   <div class="gesture-bar">
     <strong>À l'écran :</strong> Figure 7 (Prédit contre Réel, résidus, carte des erreurs) puis Figure 8 (TreeSHAP et permutation importance).
@@ -277,7 +276,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">8. Section IV — Figure 9 (Ablations), Démo en Direct et Section VI (Conclusion)</div>
-    <div class="time">6:40 à 7:30 (50 sec)</div>
+    <div class="time">6:25 à 7:15 (50 sec)</div>
   </div>
   <div class="gesture-bar">
     <strong>À l'écran :</strong> Figure 9, tableau des 3 ablations, tableau d'inférence en direct et tableau Conclusion.

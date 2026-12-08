@@ -157,7 +157,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 
 <div class="banner">
   <div class="eyebrow">Oral Defense Script — Synchronized with the HouseValue-ML Blog</div>
-  <h1>Word-for-Word Presentation Script (7 min 30) &amp; Q and A Cheat Sheet</h1>
+  <h1>Word-for-Word Presentation Script (7 min 15) &amp; Q and A Cheat Sheet</h1>
   <p>The blog on screen stays clean and visual (diagrams, tables, figures). This PDF gives you the exact spoken script, including every connection to the ITE 351 course modules.</p>
 </div>
 
@@ -184,15 +184,14 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">2. Section II — Dataset &amp; Figures 1 and 2 (Map, 500k Cap, Correlations)</div>
-    <div class="time">1:00 to 2:00 (1 min)</div>
+    <div class="time">1:00 to 1:45 (45 sec)</div>
   </div>
   <div class="gesture-bar">
-    <strong>On screen:</strong> Descriptive statistics table, Figure 1 (California spatial map), and Figure 2 (target distribution + correlation matrix).
+    <strong>On screen:</strong> Dataset Profile table, Figure 1 (California map), and Figure 2 (500k cap + correlation matrix).
   </div>
   <div class="speech-body">
-    <p>"Before training any model, exploratory data analysis revealed three critical data challenges that directly illustrate <span class="kw">noisy data, special cases, and measurement errors from Module 3</span>."</p>
-    <p>"First, in Figure 1, high prices cluster tightly along the Pacific coastline — the San Francisco Bay Area, Los Angeles, and San Diego — while the inland Central Valley remains much cheaper. Because expensive hubs exist at multiple latitudes, raw Latitude and Longitude show near-zero linear correlation in Figure 2b, whereas our engineered Dist_Coast feature exhibits a strong negative correlation with price."</p>
-    <p>"Second, Figure 2a shows a sharp artificial wall at 5.0: exactly <span class="kw">992 districts, or 4.81 percent of the dataset</span>, are right-censored at 500,000 USD by the 1990 Census. This creates irreducible measurement uncertainty at the top end. Third, the summary table exposes severe heavy-tailed outliers — skewness reaches 97.64 for AveOccup and 20.70 for AveRooms — alongside 0.85 collinearity between AveRooms and AveBedrms."</p>
+    <p>"Before modeling, exploratory analysis revealed three traps illustrating <span class="kw">noisy data and measurement errors from Module 3</span>."</p>
+    <p>"First, in Figure 1, high prices cluster along the coast — San Francisco, Los Angeles, and San Diego — versus an affordable Central Valley, explaining why raw Latitude and Longitude show near-zero linear correlation unlike our engineered Dist_Coast (Figure 2b). Second, Figure 2a exposes an artificial 500,000 USD cap on <span class="kw">992 districts (4.81 percent)</span>, creating irreducible noise. Third, the Dataset Profile shows zero missing values and strong income correlation (+0.69), but severe heavy tails (AveOccup skewness 97.6) and 0.85 collinearity between AveRooms and AveBedrms."</p>
   </div>
 </div>
 
@@ -200,7 +199,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">3. Section II — Figure 3 (K-Means &amp; PCA Unsupervised Learning)</div>
-    <div class="time">2:00 to 2:45 (45 sec)</div>
+    <div class="time">1:45 to 2:30 (45 sec)</div>
   </div>
   <div class="gesture-bar">
     <strong>On screen:</strong> Figure 3 (K-Means elbow curve on the left, 2D PCA projection in the center, cumulative variance on the right).
@@ -216,7 +215,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">4. Section III — Figure 4 (Pipeline Diagram) &amp; Methodology Tables</div>
-    <div class="time">2:45 to 3:45 (1 min)</div>
+    <div class="time">2:30 to 3:30 (1 min)</div>
   </div>
   <div class="gesture-bar">
     <strong>On screen:</strong> Figure 4 (5-stage blue and green pipeline diagram), 26-feature table, and 10-model family table.
@@ -231,7 +230,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">5. Section IV — 10-Model Table &amp; Figure 5 (Benchmark &amp; Overfitting)</div>
-    <div class="time">3:45 to 5:00 (1 min 15)</div>
+    <div class="time">3:30 to 4:45 (1 min 15)</div>
   </div>
   <div class="gesture-bar">
     <strong>On screen:</strong> 10-model quantitative table and Figure 5 (Test RMSE bars on the left, Train R2 vs. 5-Fold CV R2 on the right).
@@ -247,7 +246,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">6. Section IV — Figure 6 (PyTorch MLP Early Stopping &amp; LASSO L1)</div>
-    <div class="time">5:00 to 5:40 (40 sec)</div>
+    <div class="time">4:45 to 5:25 (40 sec)</div>
   </div>
   <div class="gesture-bar">
     <strong>On screen:</strong> Figure 6 (PyTorch MLP Train vs. Validation loss curve on the left, LASSO L1 weights on the right).
@@ -262,7 +261,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">7. Section IV — Figures 7 &amp; 8 (Residuals, Spatial Error Map &amp; TreeSHAP)</div>
-    <div class="time">5:40 to 6:40 (1 min)</div>
+    <div class="time">5:25 to 6:25 (1 min)</div>
   </div>
   <div class="gesture-bar">
     <strong>On screen:</strong> Figure 7 (Predicted vs. Actual, residuals, spatial error map) and Figure 8 (TreeSHAP beeswarm + permutation importance).
@@ -277,7 +276,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <div class="section-block">
   <div class="screen-bar">
     <div class="title">8. Section IV — Figure 9 (Ablations), Live Demo &amp; Section VI (Conclusion)</div>
-    <div class="time">6:40 to 7:30 (50 sec)</div>
+    <div class="time">6:25 to 7:15 (50 sec)</div>
   </div>
   <div class="gesture-bar">
     <strong>On screen:</strong> Figure 9, ablation summary table, live inference table, and Section VI conclusion table.
