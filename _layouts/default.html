@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HouseValue-ML — California Real Estate Price Prediction</title>
+  <title>HouseValue-ML: California Real Estate Price Prediction</title>
   <meta name="description" content="A step-by-step Machine Learning pipeline using scikit-learn to predict California real estate prices and analyze housing market trends.">
 
   <!-- Google Fonts matching JEECE editorial design system -->
@@ -55,7 +55,7 @@
     <div class="hero-container">
       <div class="hero-eyebrow">
         <span class="eyebrow-bar" aria-hidden="true"></span>
-        <span>ITE 351 · AI &amp; Applications · Computer Science</span>
+        <span>ITE 351 | AI &amp; Applications | Computer Science</span>
       </div>
 
       <h1 class="hero-title" id="heroTitle">
@@ -566,43 +566,43 @@
       // 6. Clickable Model Quick-Summary Cards in the 10-Model Benchmark table
       const MODEL_SUMMARIES = {
         'XGBoost (HPO Tuned)': {
-          badge: 'Tree Boosting · Champion',
-          how: 'Imagine 700 real estate experts working in a relay race: each new expert looks only at the mistakes of the previous ones and fixes them step by step. Here, an automated search (HPO) tuned all settings — more trees, slower and finer learning — giving our best accuracy (40,248 USD RMSE).'
+          badge: 'Tree Boosting (Champion)',
+          how: 'Imagine 700 real estate experts working in a relay race: each new expert looks only at the mistakes of the previous ones and fixes them step by step. Here, an automated search (HPO) tuned all settings (more trees, slower and finer learning), giving our best accuracy (40,248 USD RMSE).'
         },
         'XGBoost (Baseline)': {
-          badge: 'Tree Boosting · Standard Settings',
-          how: 'The exact same relay-race boosting engine as our champion (400 trees correcting each other with built-in regularization), but using standard hand-picked settings before automated tuning.'
+          badge: 'Tree Boosting (Standard Settings)',
+          how: 'The exact same relay-race boosting engine as our champion (400 trees correcting each other with built-in regularization), using standard hand-picked settings before automated tuning.'
         },
         'HistGradientBoosting (L2)': {
-          badge: 'Tree Boosting · L2 Loss',
-          how: 'Fast sequential trees working in a relay (scikit-learn), trained with L2 (squared) loss: big errors are punished heavily, so the model tries very hard to fix large misses, achieving a strong RMSE (41,409 USD).'
+          badge: 'Tree Boosting (L2 Loss)',
+          how: 'Fast sequential trees working in a relay (scikit-learn), trained with L2 (squared) loss. Big errors are punished heavily, so the model tries very hard to fix large misses and reaches 41,409 USD RMSE.'
         },
         'HistGradientBoosting (L1)': {
-          badge: 'Tree Boosting · L1 Loss',
-          how: 'The exact same sequential tree engine, but trained with L1 (absolute) loss: it does not square errors, so extreme or capped luxury districts disturb it much less — cutting overfitting in half.'
+          badge: 'Tree Boosting (L1 Loss)',
+          how: 'The exact same sequential tree engine, trained with L1 (absolute) loss. It does not square errors, so extreme or capped luxury districts disturb it much less, cutting overfitting in half.'
         },
         'Random Forest (Reg.)': {
-          badge: 'Bagging · Parallel Trees',
+          badge: 'Bagging (Parallel Trees)',
           how: 'Imagine 200 real estate experts locked in 200 separate rooms: each one estimates the price independently on a random slice of the data, and we take the average of all 200 answers. Very stable, though experts cannot correct each other like in boosting.'
         },
         'PyTorch MLP (Deep Learning)': {
-          badge: 'Neural Network · MLP',
-          how: 'A layered brain of artificial neurons (128 -> 64 -> 32 -> 1) that combines all 26 clues into smooth non-linear patterns. It randomly switches off 15% of neurons during training (Dropout) and stops at the best epoch (Early Stopping) so it never memorizes the data.'
+          badge: 'Neural Network (MLP)',
+          how: 'A layered network of artificial neurons (128, 64, 32, 1) that combines all 26 inputs into smooth non-linear patterns. It randomly switches off 15% of neurons during training (Dropout) and stops at the best epoch (Early Stopping) to avoid memorizing the data.'
         },
         'Linear Regression (OLS)': {
           badge: 'Linear Baseline',
           how: 'The simplest formula possible: it multiplies each of the 26 features by a fixed weight and adds them up like a straight line. Fast and easy to read, but too rigid for complex California geography.'
         },
         'Ridge Regression (L2)': {
-          badge: 'Linear · L2 Penalty',
-          how: 'The same weighted addition as Linear Regression, with an L2 rule that prevents any single weight from growing too huge — keeping predictions calm and stable when features overlap.'
+          badge: 'Linear (L2 Penalty)',
+          how: 'The same weighted addition as Linear Regression, with an L2 rule that prevents any single weight from growing too large, keeping predictions stable when features overlap.'
         },
         'ElasticNet (L1+L2)': {
-          badge: 'Linear · L1 + L2 Mix',
-          how: 'A middle ground between Ridge and LASSO: it both keeps weights small and balanced (L2) and shrinks useless features toward zero (L1).'
+          badge: 'Linear (L1 + L2 Mix)',
+          how: 'A middle ground between Ridge and LASSO: it keeps weights small and balanced (L2) while shrinking weak features toward zero (L1).'
         },
         'LASSO Regression (L1)': {
-          badge: 'Linear · L1 Feature Selection',
+          badge: 'Linear (L1 Feature Selection)',
           how: 'The same linear addition, with a strict L1 rule that forces redundant features all the way to exact zero (here it automatically removes 3 redundant features out of 26), keeping only the strongest signals.'
         }
       };

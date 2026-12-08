@@ -23,7 +23,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>HouseValue-ML — IEEE Final Project Report</title>
+<title>HouseValue-ML: IEEE Final Project Report</title>
 <style>
   @page {{
     size: A4 portrait;
@@ -264,7 +264,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <body>
 
 <div class="ieee-header">
-  <div class="ieee-course">ITE 351: AI &amp; Applications — Final Group Project Report (Stage B)</div>
+  <div class="ieee-course">ITE 351: AI &amp; Applications | Final Group Project Report (Stage B)</div>
   <h1 class="ieee-title">HouseValue-ML: Predicting California Real Estate Prices and Benchmarking Tree Ensembles Against Deep Learning on Tabular Data</h1>
   <div class="authors-grid">
     <div class="author">
@@ -292,11 +292,11 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
 <div class="two-col">
   <div class="abstract-box">
-    <strong class="abs-label">Abstract&mdash;</strong>Accurate residential property valuation requires jointly modeling household purchasing power, dwelling density, and non-linear geographic effects. In this work, we present <strong>HouseValue-ML</strong>, an end-to-end, leak-free Machine Learning benchmark on the California Housing dataset (20,640 census block groups). Starting from 8 raw attributes, we engineer 26 domain and geospatial features&mdash;including housing ratios, Haversine distances to the Pacific coastline and major economic hubs, and train-fitted K-Means radial basis similarities&mdash;inside strict <code>scikit-learn</code> pipelines. We benchmark 10 models spanning regularized linear regressions (OLS, Ridge L2, LASSO L1, ElasticNet), a custom PyTorch Tabular Multi-Layer Perceptron (ReLU, He initialization, BatchNorm, Dropout, L2 weight decay, Early Stopping), Random Forest, HistGradientBoosting (L2 vs. L1 loss), and HPO-tuned XGBoost. Selected strictly via 5-fold cross-validation RMSE on a stratified 80/20 split, <strong>XGBoost (HPO Tuned)</strong> achieves <strong>Test RMSE = 40,248 USD</strong>, <strong>Test MAE = 25,847 USD</strong>, and <strong>Test R&sup2; = 0.8788</strong> (-46.0% RMSE vs. our initial linear baseline), while also leading under Spatial GroupKFold extrapolation (0.6925). All tree ensembles outperform our regularized PyTorch MLP (46,193 USD), empirically validating Grinsztajn et al. (2022) on tabular data. Exact TreeSHAP and three ablation studies confirm that 3 of the top 4 drivers are our engineered features and that the 500,000 USD census cap nearly doubles error on the 4.81% censored districts.
+    <strong class="abs-label">Abstract: </strong>Accurate residential property valuation requires jointly modeling household purchasing power, dwelling density, and non-linear geographic effects. In this work, we present <strong>HouseValue-ML</strong>, an end-to-end, leak-free Machine Learning benchmark on the California Housing dataset (20,640 census block groups). Starting from 8 raw attributes, we engineer 26 domain and geospatial features, including housing ratios, Haversine distances to the Pacific coastline and major economic hubs, and train-fitted K-Means radial basis similarities, inside strict <code>scikit-learn</code> pipelines. We benchmark 10 models spanning regularized linear regressions (OLS, Ridge L2, LASSO L1, ElasticNet), a custom PyTorch Tabular Multi-Layer Perceptron (ReLU, He initialization, BatchNorm, Dropout, L2 weight decay, Early Stopping), Random Forest, HistGradientBoosting (L2 vs. L1 loss), and HPO-tuned XGBoost. Selected strictly via 5-fold cross-validation RMSE on a stratified 80/20 split, <strong>XGBoost (HPO Tuned)</strong> achieves <strong>Test RMSE = 40,248 USD</strong>, <strong>Test MAE = 25,847 USD</strong>, and <strong>Test R&sup2; = 0.8788</strong> (-46.0% RMSE vs. our initial linear baseline), while also leading under Spatial GroupKFold extrapolation (0.6925). All tree ensembles outperform our regularized PyTorch MLP (46,193 USD), empirically validating Grinsztajn et al. (2022) on tabular data. Exact TreeSHAP and three ablation studies confirm that 3 of the top 4 drivers are our engineered features and that the 500,000 USD census cap nearly doubles error on the 4.81% censored districts.
   </div>
 
   <div class="keywords">
-    <strong>Index Terms&mdash;</strong>California Housing, Tabular Machine Learning, Feature Engineering, XGBoost, PyTorch MLP, Regularization (L1/L2), K-Means, PCA, TreeSHAP, Spatial Cross-Validation.
+    <strong>Index Terms: </strong>California Housing, Tabular Machine Learning, Feature Engineering, XGBoost, PyTorch MLP, Regularization (L1/L2), K-Means, PCA, TreeSHAP, Spatial Cross-Validation.
   </div>
 
   <h2>I. Introduction</h2>
@@ -348,7 +348,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <div class="span-all">
     <img src="{img_uri('02_target_distribution_and_correlations.png')}" alt="Target Distribution and Correlations" style="max-height: 205px; width: auto;">
-    <div class="caption"><strong>Fig. 2.</strong> (a) Target distribution highlighting the artificial 500,000 USD census cap (992 blocks, 4.81%); (b) Pearson correlation matrix showing why engineered <code>Dist_Coast</code> and <code>BedroomsRatio</code> unlock linear signal hidden in raw coordinates.</div>
+    <div class="caption"><strong>Fig. 2.</strong> (a) Target distribution highlighting the artificial 500,000 USD census cap (992 blocks, 4.81%); (b) Pearson correlation matrix showing why engineered <code>Dist_Coast</code> and <code>BedroomsRatio</code> capture linear signal hidden in raw coordinates.</div>
   </div>
 
   <h3>A. Unsupervised EDA: K-Means &amp; PCA</h3>
@@ -367,14 +367,14 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <div class="caption"><strong>Fig. 4.</strong> End-to-end leak-free Machine Learning pipeline from stratified splitting and 26-feature engineering to 10-model benchmarking, HPO, TreeSHAP, and live inference.</div>
   </div>
 
-  <h3>A. Domain &amp; Unsupervised Feature Engineering (8 &rarr; 26)</h3>
-  <p>Our custom <code>CaliforniaFeatureEngineer</code> expands the 8 raw columns into 26 features: (i) two structural ratios&mdash;<code>BedroomsRatio</code> (<code>AveBedrms / AveRooms</code>, breaking the r = 0.85 collinearity) and <code>RoomsPerPerson</code> (<code>AveRooms / AveOccup</code>); (ii) six exact Haversine kilometer distances to San Francisco, San Jose, Los Angeles, San Diego, the nearest hub (<code>MinHubDist</code>), and the Pacific coastline (<code>Dist_Coast</code>); and (iii) 10 Gaussian RBF proximity scores (<code>GeoClusterSim_0..9</code>) to train-fitted K-Means centroids. For linear models and our neural network, <code>HeavyTailCleaner</code> applies train-fitted 0.5%&ndash;99.5% quantile clipping and <code>log1p</code> compression followed by <code>StandardScaler</code>.</p>
+  <h3>A. Domain &amp; Unsupervised Feature Engineering (8 to 26)</h3>
+  <p>Our custom <code>CaliforniaFeatureEngineer</code> expands the 8 raw columns into 26 features: (i) two structural ratios: <code>BedroomsRatio</code> (<code>AveBedrms / AveRooms</code>, breaking the r = 0.85 collinearity) and <code>RoomsPerPerson</code> (<code>AveRooms / AveOccup</code>); (ii) six exact Haversine kilometer distances to San Francisco, San Jose, Los Angeles, San Diego, the nearest hub (<code>MinHubDist</code>), and the Pacific coastline (<code>Dist_Coast</code>); and (iii) 10 Gaussian RBF proximity scores (<code>GeoClusterSim_0..9</code>) to train-fitted K-Means centroids. For linear models and our neural network, <code>HeavyTailCleaner</code> applies train-fitted 0.5% to 99.5% quantile clipping and <code>log1p</code> compression followed by <code>StandardScaler</code>.</p>
 
   <h3>B. Candidate Model Families &amp; Hyperparameter Optimization</h3>
   <p>We benchmark 10 models spanning three algorithmic paradigms:</p>
   <ul>
     <li><strong>Linear &amp; Regularized Models:</strong> Ordinary Least Squares (OLS), Ridge (L2 weight decay), LASSO (L1 sparsity / automatic feature selection), and ElasticNet (combined L1 + L2), each with internal cross-validated regularization tuning.</li>
-    <li><strong>Deep Learning (PyTorch Tabular MLP):</strong> Custom scikit-learn-compatible <code>PyTorchMLPRegressor</code> with architecture 26 &rarr; 128 &rarr; 64 &rarr; 32 &rarr; 1, ReLU activations (preventing sigmoid vanishing gradients), He initialization (<code>kaiming_normal_</code> for symmetry breaking), <code>BatchNorm1d</code>, 15% Dropout, Adam optimizer with L2 weight decay (1e-4), and Early Stopping (patience 10, optimal checkpoint at epoch 77).</li>
+    <li><strong>Deep Learning (PyTorch Tabular MLP):</strong> Custom scikit-learn-compatible <code>PyTorchMLPRegressor</code> with architecture 26, 128, 64, 32, 1, ReLU activations (preventing sigmoid vanishing gradients), He initialization (<code>kaiming_normal_</code> for symmetry breaking), <code>BatchNorm1d</code>, 15% Dropout, Adam optimizer with L2 weight decay (1e-4), and Early Stopping (patience 10, optimal checkpoint at epoch 77).</li>
     <li><strong>Tree-Based Ensembles &amp; HPO:</strong> Regularized <code>RandomForestRegressor</code> (200 parallel trees, <code>max_depth=18</code>, <code>min_samples_leaf=3</code>), <code>HistGradientBoostingRegressor</code> comparing L2 (<code>squared_error</code>) vs. outlier-robust L1 (<code>absolute_error</code>) loss, and <code>XGBRegressor</code> evaluated at baseline settings and after 5-fold <code>RandomizedSearchCV</code> HPO (18 iterations, 58.2 s; optimal settings: <code>n_estimators=700</code>, <code>learning_rate=0.02</code>, <code>max_depth=8</code>, <code>subsample=0.8</code>, <code>colsample_bytree=0.6</code>, <code>reg_lambda=0.5</code>, <code>reg_alpha=0.5</code>).</li>
   </ul>
 
@@ -419,7 +419,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <h3>A. Key Benchmark Findings</h3>
   <p><strong>1) Empirical Confirmation of Grinsztajn et al. [1]:</strong> All three tree-based families (XGBoost 40,248 USD, HistGradientBoosting 41,409 USD, Random Forest 44,038 USD) outperform our regularized PyTorch MLP (46,193 USD, R&sup2; = 0.8403). Orthogonal tree splits handle irregular geographic boundaries better than smooth neural manifolds, although the MLP achieves the smallest non-linear overfitting gap (0.0332).</p>
-  <p><strong>2) L2 vs. L1 Loss &amp; Spatial Extrapolation:</strong> Switching HistGradientBoosting from L2 to L1 cuts its overfitting gap in half (0.0874 &rarr; 0.0374) while preserving Test MAE (27,069 USD). Under strict Spatial GroupKFold, RMSE rises to 0.6925 due to spatial autocorrelation, with HPO XGBoost (0.6925) and LASSO L1 (0.6949) extrapolating best to unseen regions.</p>
+  <p><strong>2) L2 vs. L1 Loss &amp; Spatial Extrapolation:</strong> Switching HistGradientBoosting from L2 to L1 cuts its overfitting gap in half (0.0874 to 0.0374) while preserving Test MAE (27,069 USD). Under strict Spatial GroupKFold, RMSE rises to 0.6925 due to spatial autocorrelation, with HPO XGBoost (0.6925) and LASSO L1 (0.6949) extrapolating best to unseen regions.</p>
 
   <h3>B. Deep Learning Diagnostics &amp; LASSO (L1) Sparsity</h3>
   <p>Fig. 6a confirms healthy PyTorch MLP convergence to its Early Stopping optimum at epoch 77 (val MSE = 0.2040). Validation loss sits slightly below training loss because 15% Dropout is active during training but disabled during evaluation. Fig. 6b demonstrates L1 sparsity: LASSO (<code>alpha=0.001</code>) zeroes exactly 3 redundant features (<code>Dist_LA</code>, <code>Dist_SD</code>, <code>GeoClusterSim_8</code>) while prioritizing <code>BedroomsRatio</code>, <code>RoomsPerPerson</code>, <code>MedInc</code>, and <code>Dist_Coast</code>.</p>
@@ -430,8 +430,8 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   </div>
 
   <h3>C. Residual Diagnostics &amp; Exact TreeSHAP Explainability</h3>
-  <p>In Fig. 7, HPO XGBoost residuals stay centered around zero everywhere except along the crisp slope -1 diagonal (<code>Residual = 5.0 - Predicted</code>) produced by right-censoring at 5.0. The spatial error map (Fig. 7c) confirms that large absolute errors concentrate along luxury coastal corridors (Bay Area, Santa Barbara, Malibu, San Diego) where census truncation masks true market prices.</p>
-  <p>To interpret the champion model, Fig. 8a reports exact TreeSHAP values [3] computed via XGBoost <code>pred_contribs</code>. Remarkably, <strong>3 of the top 4 price drivers are our engineered features</strong>: right behind <code>MedInc</code> (mean |SHAP| = 0.3055), <code>Dist_Coast</code> (0.2352), <code>RoomsPerPerson</code> (0.1465), and <code>MinHubDist</code> (0.1074) dominate predictions in economically consistent directions. Raw permutation importance (Fig. 8b) confirms that shuffling <code>Latitude</code> or <code>Longitude</code> drops R&sup2; by over 0.63 each because it breaks all derived spatial features simultaneously.</p>
+  <p>In Fig. 7, HPO XGBoost residuals stay centered around zero everywhere except along the straight slope -1 diagonal (<code>Residual = 5.0 - Predicted</code>) produced by right-censoring at 5.0. The spatial error map (Fig. 7c) confirms that large absolute errors concentrate along luxury coastal corridors (Bay Area, Santa Barbara, Malibu, San Diego) where census truncation masks true market prices.</p>
+  <p>To interpret the champion model, Fig. 8a reports exact TreeSHAP values [3] computed via XGBoost <code>pred_contribs</code>. In total, <strong>3 of the top 4 price drivers are our engineered features</strong>: right behind <code>MedInc</code> (mean |SHAP| = 0.3055), <code>Dist_Coast</code> (0.2352), <code>RoomsPerPerson</code> (0.1465), and <code>MinHubDist</code> (0.1074) dominate predictions in economically consistent directions. Raw permutation importance (Fig. 8b) confirms that shuffling <code>Latitude</code> or <code>Longitude</code> drops R&sup2; by over 0.63 each because it breaks all derived spatial features simultaneously.</p>
 
   <div class="span-all">
     <img src="{img_uri('06_predicted_vs_actual_and_residuals.png')}" alt="Residuals and Spatial Error Map" style="max-height: 176px; width: auto;">
@@ -464,7 +464,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       <tbody>
         <tr><td>Feature Eng.</td><td>8 Raw vs. 26 Engineered</td><td>RMSE -26.9% (MLP), -15.8% (OLS), -5.4% (XGB)</td></tr>
         <tr><td>500k Cap</td><td>&lt; 500k vs. &ge; 500k Test</td><td>RMSE 38,130 USD vs. 69,780 USD (~2&times;)</td></tr>
-        <tr><td>RF Depth</td><td>Unconstrained vs. Depth 16</td><td>Train&minus;CV R&sup2; gap 0.1334 &rarr; 0.0963</td></tr>
+        <tr><td>RF Depth</td><td>Unconstrained vs. Depth 16</td><td>Train&minus;CV R&sup2; gap 0.1334 to 0.0963</td></tr>
       </tbody>
     </table>
   </div>
@@ -481,7 +481,7 @@ Live Inference Examples:
   Fresno (Central Valley)      :  79,185.19 USD</div>
 
   <h2>V. Related Work</h2>
-  <p>Pace and Barry [2] introduced the California Housing census dataset to study sparse spatial autoregressions. G&eacute;ron [4] popularized it as an end-to-end tabular workflow benchmark. Grinsztajn et al. [1] systematically demonstrated across 45 datasets why gradient-boosted trees still outperform deep neural networks on medium-sized tabular data&mdash;a finding our benchmark directly confirms. Lundberg and Lee [3] unified game-theoretic feature attribution through TreeSHAP.</p>
+  <p>Pace and Barry [2] introduced the California Housing census dataset to study sparse spatial autoregressions. G&eacute;ron [4] popularized it as an end-to-end tabular workflow benchmark. Grinsztajn et al. [1] systematically demonstrated across 45 datasets why gradient-boosted trees still outperform deep neural networks on medium-sized tabular data, a finding our benchmark directly confirms. Lundberg and Lee [3] unified game-theoretic feature attribution through TreeSHAP.</p>
 
   <h2>VI. Conclusion and Future Work</h2>
   <p>HouseValue-ML demonstrates that rigorous leak-free engineering, domain geospatial features, and automated HPO cut California housing prediction RMSE by <strong>46.0%</strong> (from 74,558 USD down to <strong>40,248 USD</strong>, Test R&sup2; = <strong>0.8788</strong>). Our results validate Grinsztajn et al. [1] while illustrating the strong regularization behavior of PyTorch MLPs and L1 LASSO.</p>
@@ -490,11 +490,11 @@ Live Inference Examples:
   <h2>References</h2>
   <ol class="refs">
     <li>L. Grinsztajn, E. Oyallon, and G. Varoquaux, "Why do tree-based models still outperform deep learning on tabular data?" in <em>Proc. NeurIPS Datasets and Benchmarks Track</em>, 2022.</li>
-    <li>R. K. Pace and R. Barry, "Sparse spatial autoregressions," <em>Statistics &amp; Probability Letters</em>, vol. 33, no. 3, pp. 291&ndash;297, 1997.</li>
-    <li>S. M. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," in <em>Proc. NeurIPS</em>, 2017, pp. 4765&ndash;4774.</li>
+    <li>R. K. Pace and R. Barry, "Sparse spatial autoregressions," <em>Statistics &amp; Probability Letters</em>, vol. 33, no. 3, pp. 291-297, 1997.</li>
+    <li>S. M. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," in <em>Proc. NeurIPS</em>, 2017, pp. 4765-4774.</li>
     <li>A. G&eacute;ron, <em>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</em>, 3rd ed. O'Reilly Media, 2022.</li>
-    <li>F. Pedregosa et al., "Scikit-learn: Machine learning in Python," <em>J. Mach. Learn. Res.</em>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
-    <li>T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in <em>Proc. ACM SIGKDD</em>, 2016, pp. 785&ndash;794.</li>
+    <li>F. Pedregosa et al., "Scikit-learn: Machine learning in Python," <em>J. Mach. Learn. Res.</em>, vol. 12, pp. 2825-2830, 2011.</li>
+    <li>T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in <em>Proc. ACM SIGKDD</em>, 2016, pp. 785-794.</li>
   </ol>
 </div>
 
