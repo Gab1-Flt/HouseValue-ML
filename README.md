@@ -43,6 +43,8 @@ Beyond building an accurate price estimator, this project investigates a central
 
 ## II. Datasets & Unsupervised EDA
 
+> **In Plain English:** Before training a single model, we inspect what drives California housing prices and spot three hidden traps in the data: an artificial price ceiling at **500,000 USD** (`4.81%` of districts), extreme outliers in rooms/occupancy, and non-linear coastal geography.
+
 ### Dataset Overview
 We use the **California Housing Dataset**, compiled by Pace and Barry (1997) from the **1990 U.S. Census** (`sklearn.datasets.fetch_california_housing`):
 - **Total Observations:** `20,640` census block groups (`16,512` train / `4,128` test via stratified 5-quantile `MedInc` split).
@@ -86,6 +88,8 @@ Key EDA insights:
 
 ## III. Methodology
 
+> **How Our Pipeline Works (3 Simple Steps):** (1) Lock away `20%` of the data as an untouched exam set using a stratified income split; (2) turn `8` raw census columns into `26` meaningful geographic & housing features learned *only* on the training data; (3) compare `10` models fairly via 5-fold cross-validation and pick the winner strictly on CV RMSE — zero data leakage.
+
 ### Leak-Free End-to-End Pipeline (`src/features.py`, `src/models.py`, `src/evaluation.py`)
 
 Every data-dependent transformation is encapsulated inside a `scikit-learn` `Pipeline` fitted **exclusively on `X_train`** (and inside each cross-validation fold):
@@ -111,6 +115,8 @@ Every data-dependent transformation is encapsulated inside a `scikit-learn` `Pip
 ---
 
 ## IV. Evaluation, Ablations & Interpretability
+
+> **Key Takeaway:** Our HPO-tuned **XGBoost** model cuts prediction error (RMSE) from **74,558 USD** (Stage A linear baseline) down to **40,248 USD** (`R² = 0.8788`, average error **25,847 USD**). Every tree-based model outperforms our regularized **PyTorch MLP** (`46,193 USD`), directly confirming *Grinsztajn et al. (2022)* on tabular census data.
 
 ### Quantitative Benchmark Across All 10 Models
 
@@ -143,6 +149,8 @@ Every data-dependent transformation is encapsulated inside a `scikit-learn` `Pip
 *Figure 6: (a) Predicted vs. actual values for HPO XGBoost (`Test R² = 0.8788`); (b) Residuals vs. predicted values revealing the linear censoring diagonal `y - y_hat = 5.0 - y_hat`; (c) Spatial distribution of test absolute errors concentrated along luxury coastal corridors.*
 
 ### Explainability: Exact TreeSHAP & Permutation Importance
+
+> **Why Does the Model Predict What It Predicts?** Rather than treating XGBoost as a black box, **TreeSHAP** decomposes every prediction into dollar contributions per feature. Remarkably, **3 of the top 4 price drivers** are features we engineered ourselves (`Dist_Coast`, `RoomsPerPerson`, and `MinHubDist`).
 
 ![Exact TreeSHAP Summary and Permutation Importance](assets/figures/07_shap_and_permutation_importance.png)
 *Figure 7: (a) Exact TreeSHAP beeswarm summary (top 12 engineered features) showing both magnitude and direction; (b) Raw 8-feature permutation importance on `X_test`.*
