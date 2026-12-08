@@ -497,6 +497,22 @@ body {
   font-weight: 700;
 }
 
+/* Key Takeaway Callout Blockquotes (matching existing Emerald & Navy palette) */
+.editorial-card blockquote {
+  margin: 18px 0 22px;
+  padding: 15px 20px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(63, 174, 90, 0.28);
+  border-left: 4px solid var(--emerald);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.editorial-card blockquote p {
+  margin: 0;
+}
+
 /* Inline Code */
 .editorial-card code {
   font-family: var(--font-mono);
